@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Event System</title>
+
+    <!-- FONT -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            background: #f4f6f9;
+        }
+
+        /* NAVBAR */
+        nav {
+            background: #1e272e;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        /* LEFT LINKS */
+        .nav-left a {
+            color: white;
+            margin-right: 18px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        .nav-left a:hover {
+            color: #00d2d3;
+        }
+
+        /* RIGHT AREA */
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .nav-right a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+
+        .nav-right a:hover {
+            background: #00d2d3;
+            color: #000;
+        }
+
+        .username {
+            color: #fff;
+            font-weight: 600;
+        }
+
+        /* CONTAINER */
+        .container {
+            width: 85%;
+            margin: auto;
+            margin-top: 25px;
+        }
+
+        /* CARD */
+        .card {
+            background: white;
+            padding: 18px;
+            margin: 10px 0;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        /* BUTTON */
+        button {
+            background: #27ae60;
+            color: white;
+            padding: 10px 14px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+
+    <!-- LEFT -->
+    <div class="nav-left">
+        <a href="/">🏠 Home</a>
+        <a href="/create/">➕ Create Event</a>
+        <a href="/my/">📄 My Events</a>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="nav-right">
+        {% if user.is_authenticated %}
+            <span class="username">👤 {{ user.username }}</span>
+            <a href="/logout/">Logout</a>
+        {% else %}
+            <a href="/login/">Login</a>
+            <a href="/register/">Register</a>
+        {% endif %}
+    </div>
+
+</nav>
+
+<!-- CONTENT -->
+<div class="container">
+    {% block content %}{% endblock %}
+</div>
+
+</body>
+</html>

@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>My Registrations</h2>
+
+<div id="my"></div>
+
+<script>
+fetch('/api/registrations/')
+.then(res => res.json())
+.then(data => {
+    let box = document.getElementById("my");
+
+    if(data.length === 0){
+        box.innerHTML = "<p>No registrations yet</p>";
+        return;
+    }
+
+    data.forEach(r => {
+        box.innerHTML += `
+            <div class="card">
+                <p>Event ID: ${r.event}</p>
+                <button onclick="cancel(${r.id})">Cancel</button>
+            </div>
+        `;
+    });
+});
+
+function cancel(id){
+    fetch(`/api/registrations/${id}/`, {
+        method:'DELETE'
+    })
+    .then(() => {
+        alert("Cancelled");
+        location.reload();
+    });
+}
+</script>
+
+{% endblock %}

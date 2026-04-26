@@ -1,0 +1,151 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<!-- GOOGLE FONT -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+    font-family: 'Poppins', sans-serif;
+}
+
+/* HERO */
+.hero {
+    background: linear-gradient(120deg, #1d2b64, #f8cdda);
+    color: white;
+    padding: 60px 20px;
+    border-radius: 15px;
+    text-align: center;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.hero h1 {
+    font-size: 38px;
+    font-weight: 700;
+}
+
+.hero p {
+    font-size: 16px;
+    opacity: 0.9;
+}
+
+/* SECTION TITLE */
+.section-title {
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 15px;
+    color: #2c3e50;
+}
+
+/* GRID */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+/* CARD */
+.card {
+    background: white;
+    border-radius: 15px;
+    padding: 18px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* TITLE */
+.card h3 {
+    margin: 0;
+    font-size: 18px;
+    color: #34495e;
+}
+
+/* TEXT */
+.card p {
+    margin: 6px 0;
+    color: #666;
+    font-size: 14px;
+}
+
+/* BUTTON */
+.btn {
+    background: linear-gradient(45deg, #27ae60, #2ecc71);
+    color: white;
+    padding: 8px 14px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    display: inline-block;
+    margin-top: 10px;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.btn:hover {
+    opacity: 0.9;
+}
+
+/* BADGE */
+.badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #3498db;
+    color: white;
+    padding: 5px 10px;
+    font-size: 12px;
+    border-radius: 20px;
+}
+</style>
+
+<!-- HERO SECTION -->
+<div class="hero">
+    <h1>🎉 Event Management System</h1>
+    <p>Discover Amazing Events • Create Events • Join Instantly</p>
+</div>
+
+<!-- TITLE -->
+<div class="section-title">🔥 Upcoming Events</div>
+
+<!-- EVENTS GRID -->
+<div class="grid" id="events"></div>
+
+<script>
+fetch('/api/events/')
+.then(res => res.json())
+.then(data => {
+
+    let box = document.getElementById("events");
+
+    if(data.length === 0){
+        box.innerHTML = "<p>No events found 😢</p>";
+        return;
+    }
+
+    data.forEach(e => {
+        box.innerHTML += `
+        <div class="card">
+            <span class="badge">New</span>
+
+            <h3>${e.title}</h3>
+            <p>📍 ${e.location}</p>
+            <p>📅 ${e.date}</p>
+
+            <a class="btn" href="/event/${e.id}/">
+                View Details →
+            </a>
+        </div>
+        `;
+    });
+});
+</script>
+
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Event Details</h2>
+
+<div id="event"></div>
+
+<script>
+let id = {{ id }};
+
+fetch(`/api/events/${id}/`)
+.then(res => res.json())
+.then(e => {
+    document.getElementById("event").innerHTML = `
+        <div class="card">
+            <h2>${e.title}</h2>
+            <p>${e.description}</p>
+            <p>${e.location}</p>
+            <p>${e.date}</p>
+
+            <!-- 🔗 CONNECTED BUTTON -->
+            <button onclick="register(${e.id})">
+                Register Now
+            </button>
+        </div>
+    `;
+});
+
+function register(id){
+    fetch('/api/registrations/', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+            event: id
+        })
+    })
+    .then(res => {
+        if(res.ok){
+            alert("Registered Successfully 🎉");
+        } else {
+            alert("Error in registration");
+        }
+    });
+}
+</script>
+
+{% endblock %}
